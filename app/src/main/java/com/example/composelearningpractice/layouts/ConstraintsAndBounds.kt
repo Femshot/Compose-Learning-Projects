@@ -14,9 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -24,9 +22,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import kotlin.math.min
 
-@Preview
+
+//@Preview
 @Composable
 private fun BoundByMin() {
     Surface(
@@ -87,7 +85,7 @@ private fun BoundByMin() {
     }
 }
 
-@Preview(showBackground = true)
+//@Preview(showBackground = true)
 @Composable
 private fun MaxObtainable() {
     /**
@@ -125,7 +123,7 @@ private fun MaxObtainable() {
     }
 }
 
-@Preview
+//@Preview
 @Composable
 private fun SurfaceMinByMax() {
     /**
@@ -149,7 +147,7 @@ private fun SurfaceMinByMax() {
     }
 }
 
-@Preview
+//@Preview
 @Composable
 private fun Boxes() {
     Box(

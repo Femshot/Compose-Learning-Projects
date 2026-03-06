@@ -1,10 +1,8 @@
 package com.example.composelearningpractice.textComponents
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.selection.DisableSelection
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -24,7 +22,7 @@ import androidx.compose.ui.unit.sp
 fun TestTextComponents(modifier: Modifier = Modifier) {
     // Create area for selectable texts
     SelectionContainer {
-        Column {
+        Column(modifier = modifier) {
             CustomText("Can select me")
             CustomText("Can select me also")
             CustomText("Can select me also")

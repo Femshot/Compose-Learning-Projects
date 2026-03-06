@@ -12,8 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.example.composelearningpractice.buttonComponents.GoogleButton
-import com.example.composelearningpractice.cardTypeComponents.ExpandableCard
 import com.example.composelearningpractice.cardTypeComponents.SurveyScreen
 import com.example.composelearningpractice.ui.theme.ComposeLearningPracticeTheme
 
