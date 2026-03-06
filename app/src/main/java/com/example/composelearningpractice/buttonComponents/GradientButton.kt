@@ -1,6 +1,7 @@
 package com.example.composelearningpractice.buttonComponents
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -51,8 +52,10 @@ fun GradientButton(
 @Preview
 @Composable
 private fun ButtonComponentsPreview() {
-    GradientButton(
-        text = "Button",
-        textColor = Color.White
-    ) { }
+   Column() {
+       GradientButton(
+           text = "Button",
+           textColor = Color.White
+       ) { }
+   }
 }

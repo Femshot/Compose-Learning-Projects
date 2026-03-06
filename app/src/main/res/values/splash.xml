@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.App.Load" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/white</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/baseline_construction_24</item>
+        <item name="postSplashScreenTheme">@style/Theme.ComposeLearningPractice</item>
+    </style>
+        <!-- Change this: -->
+<!--    <style name="Theme.MyApplication" parent="Theme.Material3.DayNight">-->
+        <!-- To this: -->
+    <style name="Theme.MyApplication" parent="android:Theme.Material.Light.NoActionBar">
+
+    </style>
+</resources>

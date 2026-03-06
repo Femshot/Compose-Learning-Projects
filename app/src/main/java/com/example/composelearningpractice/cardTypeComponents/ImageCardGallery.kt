@@ -1,5 +1,6 @@
 package com.example.composelearningpractice.cardTypeComponents
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -12,6 +13,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,43 +32,45 @@ import androidx.compose.ui.unit.dp
 import com.example.composelearningpractice.R
 
 @Composable
-fun CardCarousel(modifier: Modifier = Modifier) {
+fun CardCarousel(
+    cardType: @Composable (ImageItem) -> Unit,
+    modifier: Modifier = Modifier
+) {
     val images: List<ImageItem> = listOf(
-        ImageItem(painterResource(R.drawable.image_1), "Giraffe mother and her child"),
-        ImageItem(painterResource(R.drawable.image_2), "An orange beaked Parrot"),
-        ImageItem(painterResource(R.drawable.image_3), "A tortoise"),
-        ImageItem(painterResource(R.drawable.image_4), "Panda Fox on a tree branch"),
-        ImageItem(painterResource(R.drawable.image_5), "Leopard lying on it's back"),
-        ImageItem(painterResource(R.drawable.image_6), "A Giant Panda, named Po"),
-        ImageItem(painterResource(R.drawable.image_7), "Big Boss Elephant"),
-        ImageItem(painterResource(R.drawable.image_8), "Lion King"),
-        ImageItem(painterResource(R.drawable.image_9), "Mother Cow & calf"),
-        ImageItem(painterResource(R.drawable.image_10), "The mob of Deer"),
-        ImageItem(painterResource(R.drawable.image_11), "Zebra deebra"),
-        ImageItem(painterResource(R.drawable.image_12), "Sexy Fox"),
-        ImageItem(painterResource(R.drawable.image_13), "Tigress, meaniest")
-
+        ImageItem(R.drawable.image_1, "Giraffe mother and her child"),
+        ImageItem(R.drawable.image_2, "An orange beaked Parrot"),
+        ImageItem(R.drawable.image_3, "A tortoise"),
+        ImageItem(R.drawable.image_4, "Panda Fox on a tree branch"),
+        ImageItem(R.drawable.image_5, "Leopard lying on it's back"),
+        ImageItem(R.drawable.image_6, "A Giant Panda, named Po"),
+        ImageItem(R.drawable.image_7, "Big Boss Elephant"),
+        ImageItem(R.drawable.image_8, "Lion King"),
+        ImageItem(R.drawable.image_9, "Mother Cow & calf"),
+        ImageItem(R.drawable.image_10, "The mob of Deer"),
+        ImageItem(R.drawable.image_11, "Zebra deebra"),
+        ImageItem(R.drawable.image_12, "Sexy Fox"),
+        ImageItem(R.drawable.image_13, "Tigress, meaniest")
     )
 
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
-        modifier = Modifier.fillMaxSize()
+        modifier = modifier.fillMaxSize()
     ) {
         items(images) { item ->
-            ImageCard2(
-                title = item.titleDescription,
-                image = item.image
-            )
+            cardType(item)
         }
     }
 }
 
-class ImageItem(val image: Painter, val titleDescription: String)
+class ImageItem(
+    @param:DrawableRes val imageId: Int,
+    val titleDescription: String
+)
 
 @Composable
 fun ImageCard(
     title: String,
-    image: Painter,
+    @DrawableRes imageId: Int,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -75,7 +79,7 @@ fun ImageCard(
         border = BorderStroke(2.dp, color = Color.Yellow)
     ) {
         Image(
-            painter = image,
+            painter = painterResource(imageId),
             contentDescription = title,
             contentScale = ContentScale.Crop,
             modifier = Modifier.weight(0.8f))
@@ -92,7 +96,7 @@ fun ImageCard(
 @Composable
 fun ImageCard2(
     title: String,
-    image: Painter,
+    @DrawableRes imageId: Int,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -106,13 +110,13 @@ fun ImageCard2(
             contentAlignment = Alignment.BottomCenter
         ){
             Image(
-                painter = image,
+                painter = painterResource(imageId),
                 contentDescription = title,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
             Spacer(modifier = Modifier
-                .fillMaxSize()
+                .matchParentSize()
                 .background(
                     brush = Brush.verticalGradient(
                         colors = listOf(Color.Transparent, Color.Gray),
@@ -131,8 +135,29 @@ fun ImageCard2(
     }
 }
 
-@Preview
+//@Preview(name = "CardWithoutGradient")
 @Composable
 private fun CardCarouselPreview() {
-    CardCarousel()
+    CardCarousel(
+        cardType = {
+            ImageCard(
+                title = it.titleDescription,
+                imageId = it.imageId
+            )
+        }
+    )
+}
+
+
+//@Preview(name = "CardWithGradient")
+@Composable
+private fun CardCarousel2Preview() {
+    CardCarousel(
+        cardType = {
+            ImageCard2(
+                title = it.titleDescription,
+                imageId = it.imageId
+            )
+        }
+    )
 }

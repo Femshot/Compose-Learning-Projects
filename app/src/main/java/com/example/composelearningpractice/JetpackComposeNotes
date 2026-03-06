@@ -1,0 +1,100 @@
+- Row, Column & Box Composable are Layout Composables
+- Surface, Card are abstract customisable shape, style and presentation focused Composables
+- LiveTemplates in settings show all handle autofill shortcuts
+- data to ui process:
+    - Composition: compose runtime executes composable functions into a tree data structure called layout nodes
+    - Layout: each node measures its child elements(if any), decides its total size
+      then places its children in the available space relative to its own position
+    - Drawing: Each node then draws its pixels on the screen
+- Avoid nesting 5-7+ Rows/Columns inside a LazyList item, to avoid dropped frames
+- Using Modifier.weight() in multiple nested elements can cause measurement calculation overhead
+- BoxWithConstraints has measurement value properties that can be assesse
+  to create adaptive or dynamic container
+  - Best to use weight modifiers when using BoxWithConstraints instead of fixed widths or height
+- Reconfiguration changes can include: screen rotation, theme change, process death in background
+
+
+Text Composable:
+- shadow under "style" property can be used to set offsets to Texts
+- buildString & buildAnnotated string functions work mainly with append(""),
+  they can be customised with "withStyle" which takes a SpanStyle and ParagraphStyle argument for its style parameter
+- SpanStyle has options to customise how characters look like
+- ParagraphStyle has options to customise how the whole paragraph containing different characters, looks like
+- append takes strings as argument
+- put Text composables inside a SelectionContainer to make then selectable
+- use DisableSelection to disable part you don't want to be selectable
+- onTextLayout can be used to query the text information after it has measured and drawn its elements
+- Fonts can be added from Resource Manager's fonts tab
+- FontFamily(Font(@StringRes for font))
+
+TextField Composable:
+- visual transformation for hiding input or not, "Visual Transformation.none" or PasswordVisualTransformation
+- maxLines limit visible lines onscreen but makes field scrollable to accommodate all texts written
+- keyboardOptions used to control what keyboard is displayed when textField is in focus
+- imeAction in keyboardOptions is used to set what the action button at the bottom right of keyboard indicates
+- keyboardAction is used to provide the function or action carried out for any imeAction
+- LocalSoftwareKeyboardController can be accessed through a variable to manage keyboard visibility
+- LocalFocusManager can be accessed through a variable to manage text-field focus toggle
+
+Image Composable:
+- painter parameter takes a painterResource() with drawableID pass into it
+- image vector can be gotten from ImageVector.vectorResource() function with vector drawable id
+
+Vector Drawables:
+- https://developer.android.com/reference/kotlin/android/graphics/drawable/VectorDrawable
+
+Adaptive Icons:
+- https://medium.com/google-design/designing-adaptive-icons-515af294c783
+
+
+Modifier:
+- constraints can be unbounded meaning the aren't confined to any limits
+- constraints can be exact, meaning min & max are set to the same value
+- constraints can also be a combination of any for its width 7 height
+- constraints for size, respect min and max bounds passed to them
+- height and width attributes use .dp extensions on numeric types
+- height and width modifiers don't go below or beyond the bonds of the containing screen even if values exceeds it
+- requiredWidth & requiredHeight force the composable to be rendered beyond the confines of the
+  containing screen if the value exceeds it
+- weight attribute in Row & Column uses 1f, 10f 40f, etc
+- composables without weight modifiers will take exactly the size they specify and leave the rest of
+  available space to be taken or shared by composables with weight modifier
+- matchParentSize doesn't contribute to defining final size of parent container
+  it is also only available in a Box scope
+- fillMaxSize takes part in defining final size of parent container
+- Modifiers order matter in the case of some attributes and don't in a few others
+- offset modifier doesn't affect neighbouring Composables
+- verticalScroll & horizontalScroll use rememberScrollState() to keep track of position
+- animateContentSize takes animationSpec which can be tween()...
+- constraints can be bounded between a range, min & max bound
+- AspectRatio modifier overrides incoming constraints automatically
+
+Alignment and Arrangement Properties:
+- spacedBy() can take negative values, which causes an overlap, instead of spacing out
+
+Lazy Column & Row Composable:
+- the have vertical and horizontal alignment or arrangement respectively as appropriate,
+  to manage layout of contents inside
+- using modifier padding values applies to container against content, to clips content visibility
+- content padding applies values within container on content only, doesn't cut clip content visibility
+
+Lazy Horizontal & Vertical Grid Composable:
+- rows are created by GridCells.Fixed() or GridCells.Adaptive() etc
+- they
+
+ListItem Composable:
+-
+
+
+remember{} function:
+
+Animation:
+- animateFloatAsState
+
+Scaffold Composable:
+- has a scaffoldState parameter that can be used to access snackbar functionality
+-
+
+Coroutines in Composables:
+- rememberCoroutineScope() can be used to create coroutines for use in composables
+- never launch coroutines directly in a composable, only in callbacks

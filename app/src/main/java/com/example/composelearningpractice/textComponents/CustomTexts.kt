@@ -1,8 +1,10 @@
 package com.example.composelearningpractice.textComponents
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.selection.DisableSelection
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -14,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.style.TextGeometricTransform
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 
 
@@ -52,13 +55,12 @@ fun CustomAnnotatedText(modifier: Modifier = Modifier) {
         )) {
             append("Hello")
         }
-
         withStyle(
             style = SpanStyle(
                 baselineShift = BaselineShift.Subscript,
                 textGeometricTransform = TextGeometricTransform(
                     scaleX = 1.2f,
-                    skewX = -0.7f
+                    skewX = -0.2f
                 )
             )
         ) {
@@ -66,6 +68,13 @@ fun CustomAnnotatedText(modifier: Modifier = Modifier) {
         }
     }
     Text(
-        text = annotated
+        text = annotated,
     )
+
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun Testing() {
+    TestTextComponents()
 }

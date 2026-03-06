@@ -1,0 +1,26 @@
+
+## Some Helpful “Android Studio” & “Intellij Idea” Shortcuts:
+
+* shift + shift: Bring up android studio search menu
+
+* option/alt + enter: context menu/actions
+
+* option/alt + up arrow(multiple times): select word/phrase/line texts
+
+* command + p: show argument options
+
+* option/alt + spacebar: show code definition of function/class/object/type
+
+* control + b: jump to source code of a function/class/property
+
+* ctrl/command + *mouse-click* - jump to source code of a function/class/property
+
+* control + j: show quick doc for a function/object/type/class
+
+* control + spacebar: show available properties for an object
+
+* command + i / ctrl + o - check required properties of methods to be implemented for interface or abstract classes
+
+* ctrl/command + alt/option + L - reformat code
+
+
