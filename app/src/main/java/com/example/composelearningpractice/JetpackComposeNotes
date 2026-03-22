@@ -1,3 +1,5 @@
+General in Compose
+- https://developer.android.com/develop/ui/compose/layouts/basics
 - Row, Column & Box Composable are Layout Composables
 - Surface, Card are abstract customisable shape, style and presentation focused Composables
 - LiveTemplates in settings show all handle autofill shortcuts
@@ -12,6 +14,13 @@
   to create adaptive or dynamic container
   - Best to use weight modifiers when using BoxWithConstraints instead of fixed widths or height
 - Reconfiguration changes can include: screen rotation, theme change, process death in background
+- Color hex #FF808080 where "FF" is alpha, and the rest RGB
+- Avoid using shape, clip, border in modifiers on a Card composable, when you have shadowElevation enabled
+  use Card's shape, border properties instead
+
+Launcher Icon:
+- View available icon configs through "Project" view in Project window  (app > src > main > res)
+
 
 
 Text Composable:
@@ -48,17 +57,18 @@ Adaptive Icons:
 
 
 Modifier:
-- constraints can be unbounded meaning the aren't confined to any limits
+- constraints can be unbounded, meaning the aren't confined to any limits
 - constraints can be exact, meaning min & max are set to the same value
-- constraints can also be a combination of any for its width 7 height
+- constraints can be bounded, meaning min & max are set to different values
+- constraints can also be a combination of any for its width & height
 - constraints for size, respect min and max bounds passed to them
 - height and width attributes use .dp extensions on numeric types
 - height and width modifiers don't go below or beyond the bonds of the containing screen even if values exceeds it
 - requiredWidth & requiredHeight force the composable to be rendered beyond the confines of the
   containing screen if the value exceeds it
 - weight attribute in Row & Column uses 1f, 10f 40f, etc
-- composables without weight modifiers will take exactly the size they specify and leave the rest of
-  available space to be taken or shared by composables with weight modifier
+- composables without weight modifiers will take exactly the size they specify or need internally
+  and leave the rest of available space to be taken or shared by composables with weight modifier
 - matchParentSize doesn't contribute to defining final size of parent container
   it is also only available in a Box scope
 - fillMaxSize takes part in defining final size of parent container
@@ -68,6 +78,8 @@ Modifier:
 - animateContentSize takes animationSpec which can be tween()...
 - constraints can be bounded between a range, min & max bound
 - AspectRatio modifier overrides incoming constraints automatically
+- Modifier chains can be extracted to variables and used in respective composables
+- Extracted modifiers can be appended to with more options or appended to another modifier with the ".then" method
 
 Alignment and Arrangement Properties:
 - spacedBy() can take negative values, which causes an overlap, instead of spacing out
@@ -88,12 +100,38 @@ ListItem Composable:
 
 remember{} function:
 
+State in Compose:
+- https://developer.android.com/develop/ui/compose/state
+
 Animation:
-- animateFloatAsState
+- Compose provides animate*AsState() functions for Float, Color, Dp, Size, Offset, and Int, to name a few
+- You can easily add support for other data types using animateValueAsState() that takes a generic type.
+  animateFloatAsState, animateColorAsState, animateDpAsState, animateSizeAsState, animateOffsetAsState,
+  animateIntAsState, etc
+- animate*AsState() is best used for a progression of values, where animations can smoothly occur
+  while moving from one start point to another target value
+- AnimatedVisibility is for toggling visibility and invisibility of components through a state change
+- Modifier.animateContentSize is for managing size state change within a composable element,
+  usually toggling between two different states, not as a progression transition
+- * Crossfade is for transitions between content shown changes, of a single composable element
+  i.e switching between elements in a position/section on the screen
+- * AnimatedContent is for transitions between content changes of multiple composable elements
+- * updateTransition can also be used to create an object for managing multiple transition triggers
+- * rememberInfiniteTransition() can be used for infinite repeating animations.
+- An infiniteTransition object has methods like ".animateColor()" etc
+- some animation spec include "tween", "spring", "repeatable", and "snap"
+- * "keyframes" animation spec can be used to create custom animations
+- * Animatable is used for sequential transition animations from a set known starting value
+  to another set end value, through coroutine launchedEffects
+
 
 Scaffold Composable:
 - has a scaffoldState parameter that can be used to access snackbar functionality
 -
+
+Insets:
+- https://developer.android.com/develop/ui/compose/system/insets
+- https://developer.android.com/develop/ui/views/layout/insets
 
 Coroutines in Composables:
 - rememberCoroutineScope() can be used to create coroutines for use in composables

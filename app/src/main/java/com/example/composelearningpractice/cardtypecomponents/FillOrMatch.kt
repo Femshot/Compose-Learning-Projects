@@ -1,4 +1,4 @@
-package com.example.composelearningpractice.cardTypeComponents
+package com.example.composelearningpractice.cardtypecomponents
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun FillOrMatchSize(modifier: Modifier = Modifier) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .padding(30.dp)
             .fillMaxSize() // The Box fills 50% of the Surface's max size
             .background(Color.Blue),

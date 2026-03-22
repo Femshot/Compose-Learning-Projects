@@ -1,4 +1,4 @@
-package com.example.composelearningpractice.cardTypeComponents
+package com.example.composelearningpractice.cardtypecomponents
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -36,7 +38,10 @@ import kotlin.collections.isNotEmpty
 class User(val image: Painter, val text: String)
 
 @Composable
-fun SingleCard(user: User, selected: Boolean, onSelect: (User) -> Unit) {
+fun SingleCard(
+    user: User,
+    selected: Boolean = false,
+    onSelect: (User) -> Unit) {
     Surface(
         shape = MaterialTheme.shapes.medium,
         shadowElevation = 8.dp,
@@ -47,7 +52,7 @@ fun SingleCard(user: User, selected: Boolean, onSelect: (User) -> Unit) {
             horizontalArrangement = Arrangement.Start,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(100.dp)
+                .height(60.dp)
         ) {
             Image(
                 painter = user.image,
@@ -70,7 +75,6 @@ fun SingleCard(user: User, selected: Boolean, onSelect: (User) -> Unit) {
             )
         }
     }
-
 }
 
 @Composable
@@ -85,7 +89,7 @@ fun SurveyScreen(modifier: Modifier = Modifier) {
 
     Column(
         modifier = modifier
-            .padding(horizontal = 4.dp)
+            .padding(horizontal = 8.dp)
     ) {
         if (users.isNotEmpty()) {
             users.forEach {
@@ -102,12 +106,16 @@ fun SurveyScreen(modifier: Modifier = Modifier) {
 }
 
 @Preview(device = "spec:width=1080px,height=2340px,dpi=440,cutout=punch_hole",
-    showBackground = false, showSystemUi = false
+    showBackground = false, showSystemUi = true
 )
 @Composable
 private fun SurveyScreenPreview() {
     ComposeLearningPracticeTheme {
-        SurveyScreen()
+        SurveyScreen(
+            Modifier
+                .statusBarsPadding()
+                .safeDrawingPadding()
+        )
     }
 
 }

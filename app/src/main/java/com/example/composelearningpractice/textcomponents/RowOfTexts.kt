@@ -1,4 +1,4 @@
-package com.example.composelearningpractice.textComponents
+package com.example.composelearningpractice.textcomponents
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyRow

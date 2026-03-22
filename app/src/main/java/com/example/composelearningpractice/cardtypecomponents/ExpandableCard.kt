@@ -1,4 +1,4 @@
-package com.example.composelearningpractice.cardTypeComponents
+package com.example.composelearningpractice.cardtypecomponents
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearOutSlowInEasing
@@ -110,7 +110,7 @@ fun ExpandableCard() {
     }
 }
 
-@Preview
+//@Preview
 @Composable
 private fun ExpandableCardPreview() {
     ExpandableCard()

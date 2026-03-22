@@ -1,4 +1,4 @@
-package com.example.composelearningpractice.textComponents
+package com.example.composelearningpractice.textcomponents
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

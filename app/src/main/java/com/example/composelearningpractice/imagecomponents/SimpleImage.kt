@@ -1,4 +1,4 @@
-package com.example.composelearningpractice.imageComponents
+package com.example.composelearningpractice.imagecomponents
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

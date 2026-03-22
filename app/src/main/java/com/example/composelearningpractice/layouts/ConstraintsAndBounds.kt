@@ -90,7 +90,7 @@ private fun BoundByMin() {
 private fun MaxObtainable() {
     /**
      * Box, Column & Row don't automatically override
-     * size constraints of children elements for their own
+     * size constraints of children elements for their own size
      */
     Box(
         contentAlignment = Alignment.Center,

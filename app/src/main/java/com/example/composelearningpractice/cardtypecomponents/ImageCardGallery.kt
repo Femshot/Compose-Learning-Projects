@@ -1,4 +1,4 @@
-package com.example.composelearningpractice.cardTypeComponents
+package com.example.composelearningpractice.cardtypecomponents
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke

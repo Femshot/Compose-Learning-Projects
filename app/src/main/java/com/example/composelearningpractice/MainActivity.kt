@@ -12,7 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.example.composelearningpractice.cardTypeComponents.SurveyScreen
+import com.example.composelearningpractice.cardtypecomponents.SurveyScreen
 import com.example.composelearningpractice.ui.theme.ComposeLearningPracticeTheme
 
 class MainActivity : ComponentActivity() {
@@ -36,15 +36,5 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-    }
-}
-
-
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    ComposeLearningPracticeTheme {
-
     }
 }
